@@ -1,3 +1,5 @@
+import { HOTSPOTS } from "./room.js";
+
 const COLORS = {
   wall: '#1a1f2b',
   floor: '#0a0c10',
@@ -33,22 +35,20 @@ export function render(ctx, state, canvas) {
   ctx.lineWidth = 2;
   ctx.strokeRect(60, 380, 260, 90);
 
-  // draw hotspots
-  if (state.rooms) {
-    for (const h of state.rooms) {
-      drawHotspot(ctx, h);
-    }
+  // draw hotspots from room.js HOTSPOTS (state.rooms fallback removed)
+  for (const h of HOTSPOTS) {
+    drawHotspot(ctx, h);
   }
 
   // player
   drawPlayer(ctx, state.player.x, state.player.y, state.player.w, state.player.h);
 
-  // inventory bar
-  drawInventory(ctx, state.inventory, state.selectedItem);
-
-  // message
-  if (state.message) {
-    drawMessage(ctx, state.message);
+  // inventory bar — hidden in screenshots (state.hideUI = true for shots)
+  if (!state.hideUI) {
+    drawInventory(ctx, state.inventory, state.selectedItem);
+    if (state.message) {
+      drawMessage(ctx, state.message);
+    }
   }
 
   // door open animation
@@ -67,11 +67,10 @@ function drawLight(ctx, x, y, w, h, color, kind) {
 }
 
 function drawHotspot(ctx, h) {
+  // No labels/caps in screenshots (dossier spec)
   ctx.fillStyle = h.type === 'door' ? COLORS.red : COLORS.gray;
   ctx.fillRect(h.x, h.y, h.w, h.h);
-  ctx.fillStyle = '#000';
-  ctx.font = '14px monospace';
-  ctx.fillText(h.label, h.x + 4, h.y + h.h / 2 + 5);
+  // No text - labels visible only in-game, not in screenshots
 }
 
 function drawPlayer(ctx, x, y, w, h) {

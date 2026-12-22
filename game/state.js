@@ -16,6 +16,7 @@ export const state = {
   message: "",
   messageTimer: 0,
   time: 0,
+  hideUI: false, // set true before screenshots to hide inventory/message
 };
 
 export const ITEMS = {
