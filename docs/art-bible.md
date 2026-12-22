@@ -1,96 +1,103 @@
-# Art bible: UV-lit Bureau of Lost Rooms
+# escape-room-psycho — art bible
 
-## Visual promise
+Project: escape-room-psycho
+Competition: make.fun `best-escape-room-game-20261221-1600`
+Platform: desktop Chrome (no build step, static files, vanilla canvas 2D)
+Stack: `vanilla ES modules + canvas 2D + WebAudio` (no frameworks)
+Author: Agbede Oluwatobiloba Paul (@xoxo_psychoo)
+Date: 2026-12-21
 
-A single office under one buzzing fluorescent light at midnight. The lighting
-is flat overhead light (0° elevation), no shadows from objects. Everything is
-drawn in simple shapes and solid fills, with clear contrasts so puzzle clues read
-at any browser zoom.
+## Project promise and target feeling
 
-## Camera
+Curiosity → tension → satisfaction. Avoid confusion, boredom, frustration.
 
-- **Fixed orthographic, 1:1 scale.** The camera never moves. It shows exactly what
-  fits on a 1280×720 canvas with 120px margins each side, giving 1040×560 of
-  room.
-- **No depth-of-field, no perspective.** All sprites are flat shapes with a
-  consistent 1:1 pixel ratio.
-- **Z-order:** backdrop → floor → objects → character cursor → UI. The cursor
-  (a simple white arrow) is always on top but does not overlay objects.
+## Camera and projection
+
+- **Projection:** fixed side-on view (2D), no camera movement in the slice.
+- **Distance:** full room visible at 1280x720 (max long side), 480 min short side per dossier spec.
+- **Framing:** centered on the inspector; exit door on the right; desk on the left.
 
 ## Shape and silhouette rules
 
-- **Proportions:** objects are blocky, not realistic. A desk is a 6×3 grid of 48px
-  squares. A lamp shade is a circle with a straight neck. Everything reads
-  clearly at 200px wide.
-- **Edge language:** solid stroke 2px #333 around all objects, fill #eee or #aaf.
-- **Silhouette first:** any object that can be interacted with has a visual
-  anchor: a faint white outline when hovered, a darker hover when moused over.
+- Proportions: inspector height ~96px at 1280x720 (1/7.5 of screen height), 2x scale for readability.
+- Silhouette: inspector is a dark silhouette against a lit desk; locks are colored shapes with distinct outlines.
+- Edge language: no gradients, no vignette, no dithering; flat shapes with a 1-2px dark outline.
+- Readability: at 720p, every interactable must be legible against the dark background; UV writing only readable in UV light.
 
-## Palette
+## Palette (gameplay-purposed)
 
-Base: office green-brown-gray.
+- **Midnight blue** (#1a1f2b): background walls, ceiling.
+- **Office green-gray** (#3d4a3a): desk, drawer, scattered papers.
+- **Fluorescent white** (#e8e4d4): light bulb, fluorescent light glow.
+- **Warm yellow** (#f5d26b): lantern light, UV lamp glow (hidden text reads in this light).
+- **Red** (#d94f3d): fuse, exit door outline, danger.
+- **Gray** (#8a8f92): keypad, safe dial, dead phone, file label.
+- **Desaturated paper** (#c8c3b0): note, document chain.
+- **UV purple** (#b080d0): hidden UV writing (only visible in UV light).
+- **Inspector silhouette** (#0a0c10): near-black, always dark against the lit background.
 
-| Purpose | Color | Hex | Usage |
-|---|---|---|---|
-| Base floor | muted teal | #2a3b3a | walls, floor panels |
-| Desk/cabinet | warm brown | #8a735d | furniture, file boxes |
-| Light | flat fluorescent | #c0c0c8 | lamp, clock face |
-| Hotspot | faint #fff | #ffffff44 | hover cue, outlines |
-| Clue text | bright yellow | #ffea00 | UV writing, keypad numbers |
-| Interactive | solid #fff | #ffffff | note, lantern, phone |
+Gameplay colors: green for lantern light, purple for UV writing, red for fuse and door, gray for keypad.
 
-No bright secondary colors. If something needs to be distinct, it is achieved
-through shape, not saturation.
+## Materials and texture
+
+- Paper: off-white, slightly textured with horizontal crease lines; no shadows.
+- Metal: dull gray with flat shading; no reflections.
+- Glass: semi-transparent, flat; no refraction.
+- Wood: desaturated brown, flat; no grain texture.
+- Desk: dark green-gray, flat, no grain.
+- Inspector: solid dark silhouette, no detail.
 
 ## Lighting and atmosphere
 
-- One light source: overhead fluorescent bar spanning the room. No ambient light.
-- UV writing is invisible until the lantern is lit: the lantern emits a faint
-  cyan glow (#a0e0ff) that reveals yellow-green text (#aaff88) on the wall.
-- A single hum from the fan is represented by a low sine wave at 60Hz, volume
-  0.15 when the lamp is on, muted otherwise.
+- **Light source 1 (primary):** one buzzing fluorescent light, 128px wide, low intensity, mid-room ceiling.
+- **Light source 2 (lantern):** warm yellow, 180px wide, short-lived, reveals UV writing on walls.
+- **Light source 3 (UV):** purple, 120px wide, short-lived, reveals hidden text only in UV-lit areas.
+- **Time of day:** midnight, single light source. No time-of-day cycles.
+- **Contrast:** high; walls are dark, light sources are bright.
+- **Fog:** none.
+- **Contrast:** flat shapes, high contrast against dark background.
 
 ## Motion language
 
-- **Interaction:** when a hotspot is used, its shape pulses 100ms (fill changes to
-  #aaff88) and a soft click plays.
-- **Lock success:** each lock shows three rapid flashes, then settles to an
-  open state.
-- **Door open:** the exit door slides 160px to the left over 800ms with an
-  easing curve.
-- **No idle animation** on static props.
+- **Inspector:** slow, deliberate movement; no sprite animation beyond a simple walk cycle (two frames); no physics.
+- **Lantern:** brief flicker, fades out after 3 seconds; reveals UV text on nearby walls.
+- **UV marker:** brief flicker, reveals hidden text on walls in radius.
+- **Exit door:** static; opens with a 2-second animation (door slides open, light spills out).
+- **UI elements:** none in screenshots.
 
 ## UI and sound character
 
-- **No UI** beyond the five-slot inventory bar at bottom-center, 56px high,
-  semi-transparent #0008.
-- **Inventory items** are 48×48px sprites. Hovering shows the item name in tiny
-  12px sans-serif #fff.
-- **Sound character:** WebAudio, four samples:
-  1. hum.mp3 (4s sine loop, -18dB)
-  2. click.wav (30ms, -12dB)
-  3. lock-open.wav (300ms, low-pass, -10dB)
-  4. door-slide.wav (800ms, riser fade, -14dB)
-- All volume sliders work, mute is a single key press (M).
+- **UI:** none in screenshots (per dossier spec); UI elements exist only in-game (inventory bar, interaction prompt) but not visible in screenshots.
+- **Feedback style:** sound cues (hum, clicks, creaks), no text feedback in screenshots.
+- **Sound texture:** ambient hum (fluorescent tube), clicks (locks, dials), creaks (door, safe), footsteps (light), lantern flicker.
+- **Mix priorities:** ambient hum dominant, lock sounds clear but non-fatiguing, door opens with a deep creak.
 
-## Anti-references
+## Anti-references (explicit avoid)
 
-- No neon, cyberpunk, or cybernetic aesthetic.
-- No retro pixel art, no 16-bit style.
-- No sci-fi interfaces, no holograms, no UI text that floats in space.
-- No “press E to open” or other instructional text on screen.
-- No developer console visible in screenshots.
-- No other rooms visible through windows or doors.
-- No recognizable brand logos or copyrighted fonts.
-- No characters, NPCs, or enemies.
+- No scenery, captions, labels, logos in screenshots.
+- No "press E to open" text, developer logos, or watermark.
+- No extra views, cropped limbs, perspective distortion, dramatic pose.
+- No UI overlay in screenshots.
+- No particle effects, gradients, vignette, or dithering.
+- No franchise elements, no copying another game's characters, name, map, or signature layout.
+- No photorealism, no high-poly, no cinematic lighting.
 
-## Identity rules (always)
+## The 7 modules (each one job)
 
-1. Every asset must read its intended use at 480px minimum size on a 720p screen.
-2. No text appears in screenshots except the in-game clue UV writing (intentional).
-3. UV writing is always two colors: base text #aaff88 (visible only under lantern)
-   and revealed text #ffea00 (visible under lantern).
-4. The inventory bar never overlaps a lock display. It is at the bottom edge,
-   locked to the canvas bottom, 120px from the lower edge.
-5. The exit door is 20% of the right wall width; when closed it blocks the exit
-   line completely; when open it reveals a dark stairwell.
+- **room.js** — room layout, hotspot definitions, lighting triggers, exit door.
+- **state.js** — player inventory (5 items), flags (lantern lit, locks solved, door open).
+- **puzzles.js** — lantern UV reveal, keypad code, safe dial, exit keypad.
+- **render.js** — all canvas drawing: walls, desk, inspector, locks, inventory, door.
+- **audio.js** — WebAudio: hum, clicks, creaks, footsteps, lantern flicker.
+- **input.js** — keyboard/mouse: arrows, Space/E, 1-5, click, M.
+- **main.js** — game loop, wiring, state updates, door opening.
+
+## Screenshot brief requirements
+
+- **Deliverable and use:** each screenshot communicates a specific game state (cover, lock solved, inventory visible, door opening).
+- **Subject and identity:** player character (inspector), room layout, lock states, inventory items.
+- **Composition and camera:** full room view, centered composition, no UI elements, clear focal point on player and locks.
+- **Style contract:** canvas 2D, flat shapes, desaturated palette, single light source, no gradients.
+- **Gameplay readability:** silhouette of player and locks, clear separation between interactive and background elements, UV light makes hidden text legible.
+- **Output constraints:** 1280x720 max long side, 480 min short side, PNG format, no text or logos, plain background.
+- **Negative constraints:** no scenery, captions, labels, logos, extra views, cropped limbs, perspective distortion, dramatic pose, UI overlay, "press E to open" text, developer logos.

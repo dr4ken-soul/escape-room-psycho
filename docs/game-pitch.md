@@ -1,114 +1,79 @@
-# Game pitch: the Bureau of Lost Rooms
+# escape-room-psycho — game pitch
 
-## One-sentence fantasy
+Project: escape-room-psycho
+Competition: make.fun `best-escape-room-game-20261221-1600` ($100, 50 paid places)
+Platform: desktop Chrome (no build step, static files, vanilla canvas 2D)
+Stack: `vanilla ES modules + canvas 2D + WebAudio` (no frameworks)
+Author: Agbede Oluwatobiloba Paul (@xoxo_psychoo)
+Date: 2026-12-21
 
-You are an inspector from the Counterfeit Bureau of Lost Rooms, sent at midnight
-to audit a filing office that never existed, and the office wants you to prove
-you belong there before it lets you leave.
+## Player fantasy
 
-## Player and play target
+You are an inspector sent to audit a filing office that never existed. Midnight, one buzzing fluorescent light, one dead phone on the desk. Every clue you find is in this room. No collectors, no tutorials, no way out until the locks yield.
 
-- You play as an unnamed field inspector, alone in the office.
-- First target: desktop Chrome, keyboard, 16:9 canvas, no build step, static files.
-- Renderer: canvas 2D via vanilla ES modules. No frameworks, no engines, no runtime
-  dependencies beyond the browser.
-- Play length: 5 to 10 minutes for a competent first clear, 20 plus for slow
-  exploration. One room, three locks, one exit.
+## Experience target (emotions)
 
-## Experience target
+Curiosity → tension → satisfaction.
 
-Desired emotions:
+- **Curiosity**: the room refuses to explain itself. Objects are interesting before they are understood.
+- **Tension**: at most one light source; the lantern charge is limited; the UV writing and room number are hidden in plain sight.
+- **Satisfaction**: each lock solved is a small, concrete victory; the final door opening is the payoff.
 
-- **Curiosity:** the room looks ordinary but every prop is slightly wrong, which
-  invites inspection.
-- **Tension:** one wet-hum fluorescent light, a dead phone, a silence that hums.
-- **Satisfaction:** each lock clicks open with a clear mechanical reward, and the
-  exit door finally groans open.
+Emotions to avoid: confusion (every object should be readable, no invisible mechanics), frustration (no dead ends that have no in-room path), boredom (three locks converging on one exit).
 
-Feelings to avoid:
+## Opening 30 seconds
 
-- Frustration from hidden-but-unfindable clues. Every clue is physically present
-  in the room before its lock becomes solvable.
-- Dullness from pixel-hunting. Hotspots announce themselves with a subtle hover cue
-  consistent across the whole game, and interaction is generous (no pixel-perfect clicks).
-
-## The opening thirty seconds
-
-The player enters the cover of the room: the door clicked shut behind them, a
-flickering fluorescent bar overhead, a desk with a dead phone, a file cabinet,
-a wall clock stopped at 12:03, a safe, a keypad beside the exit door, and a
-lantern on a shelf. The screen shows nothing but the room and a one-line objective
-in diegetic form (an inspection stamp on the air). The player's first instinct
-(move, then interact with the most obvious prop, the desk) immediately yields a
-result: the dead phone's handset lifts and a note falls out. That teaches the
-game's one interaction verb in ten seconds.
+1. The player sees a dark office: desk, phone, one fluorescent light, a marked exit door on the right.
+2. The player's inspector sprite is standing near the desk.
+3. The player moves with arrows/WASD, interacts with `Space`/`E`, and picks up the first item (a note).
+4. The first lock (lantern UV lane) opens immediately: the player finds the lantern, lights it, and UV writing appears on a wall.
+5. The player understands the goal without a tutorial: the exit door wants three locks solved in sequence.
 
 ## Core loop
 
-1. **Orient:** the player reads the room and spots an obvious hotspot.
-2. **Interact:** Space/E or click on a hotspot produces feedback (a drawer opens, a
-   light comes on, a label slides out).
-3. **Collect or read:** an inventory item or a clue appears, tied to a specific lock.
-4. **Reason:** the player connects clue to lock, either immediately or after another
-   discovery.
-5. **Solve:** the lock mechanism responds, opens, and the room changes once.
-6. **Repeat:** the next obstacle is in a different lane, so discovery stays fresh.
-
-The loop closes when all three lock lanes converge: the final exit keypad needs a
-room number that only the combination of all three lanes reveals.
+```
+find lantern -> light it -> see UV writing -> solve the lantern lock
+-> find the keypad -> read the poster, clock, and file label for digits
+-> enter 4 digits -> keypad lock opens
+-> find the safe -> read the document chain for dial number
+-> enter dial number -> safe opens (gives fuse + key)
+-> find the UV corner -> read the room number -> type it at the exit keypad
+-> door opens -> win screen
+```
 
 ## Player verbs
 
-- **Move:** WASD / arrows, 8-directional, collisions with furniture.
-- **Inspect:** hover shows a faint interaction cue on hotspots.
-- **Interact:** Space / E / click. Opens drawers, turns keys, pushes buttons.
-- **Carry:** inventory of five items.
-- **Use:** 1-5 or click to use the selected item on a hotspot.
-- **Mute:** M toggles all sound.
-
-## Pressure and recovery
-
-There is no timer, no fail state, no death. The tension is atmospheric, not
-punitive. Wrong guesses on the keypad or dial cost nothing except a soft buzz.
-The only real pressure is the door: locked, humming, and always in view. Recovery
-is total: the player can inspect the whole room as long as they need, and every
-clue is re-discoverable.
+- move (arrows / WASD)
+- examine (`Space`/`E`)
+- use inventory (`1`-`5` or click)
+- mute sound (`M`)
 
 ## MDA check
 
-| Rule                                    | Behavior                                  | Emotion                |
-|-----------------------------------------|-------------------------------------------|------------------------|
-| UV writing only visible under lantern   | Player sweeps the room with light         | Curiosity, discovery   |
-| Digits hidden in plain sight            | Player reads posters, clock, labels       | Ironic comprehension   |
-| Dial number from a document chain       | Player cross-references papers            | Methodical satisfaction|
-| Inventory items each made for one use   | Player hoards and anticipates             | Agency, anticipation   |
-| Click-down feedback on locks            | Player feels the mechanism answer         | Satisfaction           |
+| Mechanic | Rule | Behavior | Emotion |
+|---|---|---|---|
+| Lantern | limited charge, UV reveal | light it, look at walls | curiosity, tension |
+| Keypad | 4 digits in plain sight | read poster, clock, file label | satisfaction |
+| Safe dial | number from document chain | read note, sequence | satisfaction |
+| Exit keypad | room number in UV corner | find corner, type it | success |
 
 ## Scope
 
-Three systems or fewer for the slice, and we keep exactly that:
-
-- one room with 8-directional movement and collision
-- three independent lock puzzles plus the converging exit lock
-- inventory of five one-use items
-
-Explicitly deferred (do not build yet):
-
-- save system, pause with menu, multiple rooms, NPCs, enemies, health, animation
-  beyond simple flashes, external art or audio assets, mobile/touch controls,
-  online leaderboards.
+Three core systems (three locks + one exit keypad). Everything else is deferred:
+- no multiple rooms
+- no save/load
+- no score persistence
+- no NPC/enemies/combat
+- no character turnaround or external assets (all art drawn in code)
 
 ## Success test
 
-A fresh player can, within two minutes and without instructions, identify the
-desk as the first interactable, collect the note, and understand that the exit
-door is the goal. Within ten minutes they can clear the game. The judge should
-see four screenshots that independently tell this story: entrance, first lock
-solved, second lock plus inventory, exit opening.
+A new player can solve all three locks and open the exit door without coaching, in a normal single sitting, reading the room's own in-room clues.
 
-## Playable promise
+## Judging map (make.fun 5 criteria)
 
-The stupidest version of the game that still delivers the fantasy: one office,
-a desk you can open, a lamp you can light, writing that appears where the lamp
-points, and a door that opens when three small mechanisms are satisfied. Nothing
-more and nothing less.
+- **Complete escape room**: one room, 3 locks, 1 exit, solvable without external resources, full loop reachable.
+- **Fun and depth**: puzzle chain (lantern -> UV -> keypad -> safe -> exit keypad) with layered dependencies (all three lanes must converge on the exit).
+- **Polish**: readable interactions, consistent feedback, simple UI, no dead ends, clean state.
+- **Look and originality**: no copied art, canvas-drawn, no textures or franchise elements, midnight office mood.
+- **Structure**: named modules each with one job (room, state, puzzles, render, audio, input, main), clear separation of concerns.
