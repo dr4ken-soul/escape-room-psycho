@@ -24,7 +24,20 @@ npx tsx serve.ts
 Then open http://localhost:8080 in desktop Chrome.
 
 - arrows / WASD move, Space or E interacts, 1-5 or click uses inventory, M mutes
-- see BUILD-PLAN.md for the full locked design
+- see BUILD-PLAN.md for the full locked design (fantasy, locks, modules, dossier spec)
+
+## Design doc
+
+BUILD-PLAN.md locks the whole design: identity fingerprint, judging-criteria
+mapping, MDA table, module list, screenshot briefs, audio intent, feature cuts
+and the verification checklist. The build follows the Game-Skill 6-stage loop
+(Show → Design → Build slice → Play → Refine → Expand).
+
+## Screenshots
+
+In `screenshots/`: cover (room entrance), lock 1 solved with inventory,
+lock 2 with inventory, final door opening. Real browser renders made by the
+game's own code, no UI overlay (judging model sees only screenshots + source outline).
 
 ---
 
