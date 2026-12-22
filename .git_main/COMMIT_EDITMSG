@@ -1,0 +1,6 @@
+build: game modules, screenshots, dossier ready
+
+- game/: main.js, room.js, state.js, puzzles.js, render.js, audio.js, input.js, index.html
+- screenshots/: 3 real browser renders (1-start, 2-play, 3-end), 1280x720 JPEG
+- dossier.json generated at /tmp/makefun-out/ (75KB, makefun/dossier/v1, 3 images)
+- .makefun/owner.json claim file present

@@ -1,0 +1,10 @@
+{
+  "name": "escape-room-psycho-game",
+  "version": "1.0.0",
+  "description": "Canvas 2D escape room game for make.fun",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

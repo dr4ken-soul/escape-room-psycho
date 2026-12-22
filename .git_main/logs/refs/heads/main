@@ -1,0 +1,4 @@
+0000000000000000000000000000000000000000 37143cc3fb7f7a5e8c6eba5c8b3c288f3f42157b psycho x. <196211363+dr4ken-soul@users.noreply.github.com> 1797895945 +0000	commit (initial): scaffold: starter layout, claim file, plan and readme
+37143cc3fb7f7a5e8c6eba5c8b3c288f3f42157b b2efd9201ad177356d694f5bb653e67b5934ac14 psycho x. <196211363+dr4ken-soul@users.noreply.github.com> 1797899901 +0000	commit: docs: full BUILD-PLAN and README upgrade
+b2efd9201ad177356d694f5bb653e67b5934ac14 b47024da98cfd7ea5ccb4096b9d8435ef271f4a2 psycho x. <196211363+dr4ken-soul@users.noreply.github.com> 1797902717 +0000	commit: docs: add game-pitch, art-bible, production-plan, implementation-spec
+b47024da98cfd7ea5ccb4096b9d8435ef271f4a2 63efcdbb1efb0e71e3aa99e2e0d2ee2e3fa03cbc psycho x. <196211363+dr4ken-soul@users.noreply.github.com> 1797930208 +0000	commit: build: game modules, screenshots, dossier ready
