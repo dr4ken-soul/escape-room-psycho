@@ -92,7 +92,7 @@ export function interact(hotspot) {
   }
 }
 
-function lightLantern() {
+export function lightLantern() {
   state.flags.lanternLit = true;
   state.flags.uvRevealActive = true;
   state.flags.lanternSolved = true;

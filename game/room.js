@@ -6,7 +6,6 @@ export const ROOM = {
 };
 
 export const HOTSPOTS = [
-  { id: "desk", x: 80, y: 380, w: 220, h: 90, type: "desk", label: "Desk" },
   { id: "lantern", x: 330, y: 400, w: 60, h: 50, type: "item", label: "Lantern" },
   { id: "keypad", x: 580, y: 420, w: 80, h: 70, type: "lock", label: "Keypad" },
   { id: "safe", x: 730, y: 400, w: 90, h: 90, type: "lock", label: "Safe" },
@@ -19,7 +18,7 @@ export const HOTSPOTS = [
   { id: "fuse", x: 890, y: 430, w: 80, h: 40, type: "item", label: "Fuse" },
 ];
 
-export const PLAYER_START = { x: 320, y: 420 };
+export const PLAYER_START = { x: 320, y: 340 };
 
 // Room number hidden in UV corner. Locked puzzle values:
 export const CLUES = {

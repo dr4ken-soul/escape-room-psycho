@@ -11,11 +11,12 @@ export const state = {
     uvRevealActive: false,
     doorOpen: false,
   },
-  player: { x: 320, y: 420, w: 40, h: 96 },
+  player: { x: 320, y: 340, w: 40, h: 96 },
   selectedItem: null,
   message: "",
   messageTimer: 0,
   time: 0,
+  started: false, // true after the start screen keypress
   hideUI: false, // set true before screenshots to hide inventory/message
 };
 
